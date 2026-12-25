@@ -1,0 +1,12 @@
+<section class="hero">
+
+    <img src="{{ url_for('static', filename='profile.jpg') }}"
+         class="profile-img">
+
+    <h1>{{ data.name }}</h1>
+
+    <h2>{{ data.role }}</h2>
+
+    <p>{{ data.location }}</p>
+
+</section>

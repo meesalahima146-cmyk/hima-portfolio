@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Bhavani</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="logo">
+        Bhavani<span>.</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+    </div>
+
+</nav>
+
+
+<section class="section contact-section">
+
+    <h2 class="section-title">
+        Contact <span>Me</span>
+    </h2>
+
+    <div class="contact-container">
+
+        <!-- CONTACT INFORMATION -->
+
+        <div class="glass-card contact-info">
+
+            <h3>Let's Connect!</h3>
+
+            <p>
+                Interested in connecting or discussing
+                web development projects?
+            </p>
+
+            <p>
+                📧
+                <a href="mailto:{{ data.email }}">
+                    {{ data.email }}
+                </a>
+            </p>
+
+            <p>
+                📱 {{ data.phone }}
+            </p>
+
+            <p>
+                📍 {{ data.location }}
+            </p>
+
+            <div class="social-links">
+
+                <a href="{{ data.github }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+                <a href="{{ data.linkedin }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTACT FORM -->
+
+        <div class="glass-card contact-form">
+
+            <h3>Send a Message</h3>
+
+            {% if success %}
+
+            <p class="success-message">
+                Your message has been submitted successfully!
+            </p>
+
+            {% endif %}
+
+            {% if error %}
+
+            <p class="error-message">
+                {{ error }}
+            </p>
+
+            {% endif %}
+
+            <form method="POST">
+
+                <label for="name">Your Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    maxlength="100"
+                    required>
+
+
+                <label for="email">Your Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    maxlength="254"
+                    required>
+
+
+                <label for="message">Your Message</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your message"
+                    maxlength="2000"
+                    required></textarea>
+
+
+                <button type="submit"
+                        class="btn primary">
+
+                    Send Message
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>© 2026 Bhavani. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

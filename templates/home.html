@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Bhavani | Web Developer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="/" class="logo">
+        Bhavani<span>.</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Internships</a>
+        <a href="/contact">Contact</a>
+
+        <button type="button"
+                id="themeToggle"
+                class="theme-btn">
+            ☀️
+        </button>
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="intro">Hello, I'm</p>
+
+        <h1>{{ data.name }}</h1>
+
+        <h2>{{ data.role }}</h2>
+
+        <p class="hero-description">
+            Passionate about Python, Web Development
+            and Machine Learning.
+        </p>
+
+        <p>📍 {{ data.location }}</p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('static', filename=data.resume) }}"
+               download
+               class="btn primary">
+                Download Resume
+            </a>
+
+            <a href="/contact"
+               class="btn secondary">
+                Contact Me
+            </a>
+
+        </div>
+
+        <div class="social-links">
+
+            <a href="{{ data.github }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="{{ data.linkedin }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img src="{{ url_for('static', filename=data.profile) }}"
+             alt="Profile photo">
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+    <h2 class="section-title">
+        About <span>Me</span>
+    </h2>
+
+    <div class="glass-card about-card">
+
+        <p>{{ data.about }}</p>
+
+        <a href="/about" class="text-link">
+            Read More →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section class="section" id="skills">
+
+    <h2 class="section-title">
+        Technical <span>Skills</span>
+    </h2>
+
+    <div class="skills-container">
+
+        {% for skill in data.skills %}
+
+        <div class="skill-card">
+            <div class="skill-icon">✦</div>
+            <h3>{{ skill }}</h3>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section class="section" id="projects">
+
+    <h2 class="section-title">
+        My <span>Projects</span>
+    </h2>
+
+    <div class="project-container">
+
+        {% for project in data.projects %}
+
+        <div class="project-card">
+
+            <img src="{{ url_for('static', filename=project.image) }}"
+                 alt="{{ project.title }}">
+
+            <div class="project-content">
+
+                <h3>{{ project.title }}</h3>
+
+                <p>{{ project.description }}</p>
+
+                <span class="tech-tag">
+                    {{ project.technology }}
+                </span>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- INTERNSHIPS -->
+
+<section class="section" id="experience">
+
+    <h2 class="section-title">
+        Internship <span>Experience</span>
+    </h2>
+
+    <div class="experience-container">
+
+        {% for internship in data.internships %}
+
+        <div class="glass-card experience-card">
+
+            <h3>{{ internship.role }}</h3>
+
+            <h4>{{ internship.company }}</h4>
+
+            <p class="date">
+                {{ internship.duration }}
+            </p>
+
+            <p>{{ internship.description }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section class="section">
+
+    <h2 class="section-title">
+        Academic <span>Achievements</span>
+    </h2>
+
+    {% for achievement in data.achievements %}
+
+    <div class="glass-card achievement-card">
+
+        <div class="award-icon">🏆</div>
+
+        <h3>{{ achievement.title }}</h3>
+
+        <p>{{ achievement.organization }}</p>
+
+        <p>{{ achievement.year }}</p>
+
+        <p>{{ achievement.description }}</p>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+
+<!-- CERTIFICATIONS -->
+
+<section class="section">
+
+    <h2 class="section-title">
+        My <span>Certifications</span>
+    </h2>
+
+    <div class="skills-container">
+
+        {% for certificate in data.certifications %}
+
+        <div class="skill-card">
+
+            <div class="skill-icon">🏅</div>
+
+            <h3>{{ certificate }}</h3>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- WORKSHOPS -->
+
+<section class="section">
+
+    <h2 class="section-title">
+        Workshops & <span>Hackathons</span>
+    </h2>
+
+    <div class="experience-container">
+
+        {% for workshop in data.workshops %}
+
+        <div class="glass-card experience-card">
+
+            <h3>{{ workshop.title }}</h3>
+
+            <p class="date">{{ workshop.date }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h3>{{ data.short_name }}</h3>
+
+    <p>Web Developer | Python Enthusiast</p>
+
+    <p>
+        © 2026 {{ data.short_name }}. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script>
+    const toggle = document.getElementById("themeToggle");
+
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+        toggle.textContent = "🌙";
+    }
+
+    toggle.addEventListener("click", function () {
+
+        document.body.classList.toggle("light-mode");
+
+        const isLight =
+            document.body.classList.contains("light-mode");
+
+        localStorage.setItem(
+            "theme",
+            isLight ? "light" : "dark"
+        );
+
+        toggle.textContent = isLight ? "🌙" : "☀️";
+
+    });
+</script>
+
+</body>
+</html>
